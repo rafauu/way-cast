@@ -37,12 +37,12 @@ int main()
     }
     catch (const std::exception& e)
     {
-        logger::critical("[FATAL ERROR] {}", e.what());
+        logger::critical("Exception: {}", e.what());
         return 1;
     }
     catch (...)
     {
-        logger::critical("[FATAL ERROR] Unknown non-standard exception caught.");
+        logger::critical("Unknown non-standard exception caught.");
         return 1;
     }
 }

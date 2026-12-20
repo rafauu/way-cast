@@ -2,7 +2,6 @@ module;
 
 #include <libportal/portal.h>
 #include <libportal/session.h>
-#include <unistd.h>
 
 module media.Backend;
 
@@ -13,25 +12,27 @@ import media.core.raii;
 namespace media
 {
 
-Xdp::ScreenCaptureSession::~ScreenCaptureSession()
+namespace
 {
-    if (pipewireFd >= 0)
-    {
-        close(pipewireFd);
-    }
-}
 
-void Xdp::Request::finish(bool success)
+struct Request
 {
-    if (std::exchange(completed, true))
+    std::promise<bool> promise;
+    std::unique_ptr<Xdp::ScreenCaptureSession> capture;
+    bool completed{false};
+
+    void finish(bool success)
     {
-        return;
+        if (std::exchange(completed, true))
+        {
+            return;
+        }
+
+        promise.set_value(success);
     }
+};
 
-    promise.set_value(success);
-}
-
-void Xdp::onStarted(GObject* source, GAsyncResult* result, gpointer userData)
+void onStarted(GObject* source, GAsyncResult* result, gpointer userData)
 {
     auto* request = static_cast<Request*>(userData);
     GError* error = nullptr;
@@ -74,9 +75,11 @@ void Xdp::onStarted(GObject* source, GAsyncResult* result, gpointer userData)
         return;
     }
 
-    request->capture->pipewireFd = xdp_session_open_pipewire_remote(request->capture->session.get());
+    request->capture->pipewireFd.reset(
+        xdp_session_open_pipewire_remote(request->capture->session.get())
+    );
 
-    if (request->capture->pipewireFd < 0)
+    if (not request->capture->pipewireFd)
     {
         logger::error("[Xdp] Failed to open PipeWire remote.");
         request->finish(false);
@@ -86,13 +89,13 @@ void Xdp::onStarted(GObject* source, GAsyncResult* result, gpointer userData)
     logger::info(
         "[Xdp] Capture ready: node={}, fd={}",
         request->capture->pipewireNodeId,
-        request->capture->pipewireFd
+        request->capture->pipewireFd.get()
     );
 
     request->finish(true);
 }
 
-void Xdp::onCreated(GObject* source, GAsyncResult* result, gpointer userData)
+void onCreated(GObject* source, GAsyncResult* result, gpointer userData)
 {
     auto* request = static_cast<Request*>(userData);
     GError* error = nullptr;
@@ -121,6 +124,8 @@ void Xdp::onCreated(GObject* source, GAsyncResult* result, gpointer userData)
         onStarted,
         request
     );
+}
+
 }
 
 std::unique_ptr<Xdp::ScreenCaptureSession> Xdp::requestScreenCapture()

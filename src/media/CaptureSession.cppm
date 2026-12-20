@@ -3,7 +3,7 @@ export module media.CaptureSession;
 import std;
 import logger;
 import media.Backend;
-
+import media.core.raii.fmt;
 
 export namespace media
 {

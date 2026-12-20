@@ -25,39 +25,31 @@ public:
         auto sessionInfo = CaptureSession::request();
         if (not sessionInfo)
         {
-            logger::error("[CapturePipeline] Failed to obtain capture session.");
-            throw std::runtime_error("Failed to obtain capture session.");
+            throw std::runtime_error("[CapturePipeline] Failed to obtain capture session.");
         }
 
         auto videoEncoder = VideoEncoder::getBestWithProperties();
         if (not videoEncoder)
         {
-            logger::error("[CapturePipeline] No video encoder available");
-            throw std::runtime_error("No video encoder available");
+            throw std::runtime_error("[CapturePipeline] No video encoder available");
         }
 
         core::raii::GstPipelineElementPtr pipeline = PipelineBuilder::build(*sessionInfo, *videoEncoder);
-
         if (not pipeline)
         {
-            logger::error("[CapturePipeline] Pipeline creation failed.");
-            throw std::runtime_error("Pipeline creation failed.");
+            throw std::runtime_error("[CapturePipeline] Pipeline creation failed.");
         }
 
         core::raii::GMainLoopPtr mainLoop{ g_main_loop_new(nullptr, FALSE) };
-
         if (not mainLoop)
         {
-            logger::error("[CapturePipeline] Failed to create GLib main loop.");
-            throw std::runtime_error("Failed to create GLib main loop.");
+            throw std::runtime_error("[CapturePipeline] Failed to create GLib main loop.");
         }
 
         const GstStateChangeReturn state = gst_element_set_state(pipeline.get(), GST_STATE_PLAYING);
-
         if (state == GST_STATE_CHANGE_FAILURE)
         {
-            logger::error("[CapturePipeline] Failed to set pipeline to PLAYING.");
-            throw std::runtime_error("Failed to set pipeline to PLAYING.");
+            throw std::runtime_error("[CapturePipeline] Failed to set pipeline to PLAYING.");
         }
 
         mediaThread = std::jthread(

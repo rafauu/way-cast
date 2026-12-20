@@ -19,6 +19,7 @@ target_sources(waycast_media_core
   PUBLIC
     FILE_SET CXX_MODULES TYPE CXX_MODULES FILES
       Raii.cppm
+      RaiiFmt.cppm
 )
 
 # -----------------------------------------------------------------------------
