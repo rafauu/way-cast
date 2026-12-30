@@ -13,20 +13,15 @@ sudo apt install git cmake ninja-build gcc nasm bison flex autoconf autoconf-arc
 ```
 #### Windows (MSYS2/UCRT64)
 ```
-Install WinSdk (for mediafoundation plugin) from https://learn.microsoft.com/pl-pl/windows/apps/windows-sdk/downloads
-export WindowsSDKDir="C:/Program Files (x86)/Windows Kits/10"
-export WindowsSDKVersion="10.0.20348.0"
-export VCPKG_KEEP_ENV_VARS="WindowsSDKDir;WindowsSDKVersion"
-
 pacman -Syu
 pacman -S --needed git mingw-w64-ucrt-x86_64-{cmake,ninja,gcc,rust,nodejs}
 ```
 ### Build & run
 ```
 git clone --recurse-submodules git@github.com:rafauu/way-cast.git
-cmake --preset linux-release [or windows-release]
-cmake --build --preset linux-release
-./build/linux-release/waycast
+cmake --preset release
+cmake --build --preset release
+./build/release/waycast
 [browser] http://localhost:8080/ or http://<host_ip>:8080/
           Remote streams -> waycast
 ```
@@ -75,3 +70,9 @@ Set-NetConnectionProfile `
   -InterfaceAlias "Wi-Fi" `
   -NetworkCategory Private
 ```
+
+### Miscellaneous
+#### -mms-bitfields
+DirectXMath on mingw64 propagates `-mms-bitfields`, so some targets are compiled with it while others aren't. When BMI files (C++20 module binary interfaces) are involved, inconsistent compiler options can cause compatibility problems. On Gcc16 it causes complete havoc with standard library modules. Flag was added to local build to avoid early BMI support issues.
+#### extern "C"
+Usual goal of that keyword is to prevent mangling and connect to C APIs. This is not the case here. Native Windows headers do not work well with modules. It provides implementation separation between module implementation and classic old-style translation unit. There is no simple way to change function's linkage from module to external at the moment.

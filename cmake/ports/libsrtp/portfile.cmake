@@ -6,7 +6,7 @@ vcpkg_from_github(
     PATCHES
         cmake-config.diff
         fix-runtime-destination.patch
-        fix-mingw-printf.patch
+        customPatches/fix-mingw-printf.patch
 )
 
 vcpkg_check_features(OUT_FEATURE_OPTIONS FEATURE_OPTIONS

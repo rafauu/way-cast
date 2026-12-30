@@ -2,8 +2,8 @@ export module media.CaptureSession;
 
 import std;
 import logger;
-import media.Backend;
 import media.core.raii.fmt;
+import media.Platform;
 
 export namespace media
 {
@@ -13,8 +13,16 @@ class CaptureSession
 public:
     struct Info
     {
-        std::string videoSource;
-        std::string audioSource;
+    private:
+        struct Stream
+        {
+            std::string source;
+        };
+
+    public:
+        Stream video;
+        Stream audio;
+        std::shared_ptr<const void> keepAlive;
     };
 
     CaptureSession() = delete;
@@ -23,8 +31,7 @@ public:
     {
         logger::info("[CaptureSession] Requesting capture session.");
 
-        static const auto captureSession = Backend::requestScreenCapture();
-
+        auto captureSession = Platform::requestScreenCapture();
         if (not captureSession)
         {
             return std::nullopt;
@@ -32,12 +39,13 @@ public:
 
         return Info{
 #ifdef __linux__
-            .videoSource = std::format("pipewiresrc fd={} path={} do-timestamp=true", captureSession->pipewireFd, captureSession->pipewireNodeId),
-            .audioSource = "pipewiresrc path=\"@DEFAULT_AUDIO_SINK@\" stream-properties=\"props,stream.capture.sink=true\" do-timestamp=true"
+            .video = { .source = std::format("pipewiresrc fd={} path={} do-timestamp=true", captureSession->pipewireFd, captureSession->pipewireNodeId) },
+            .audio = { .source = "pipewiresrc path=\"@DEFAULT_AUDIO_SINK@\" stream-properties=\"props,stream.capture.sink=true\" do-timestamp=true" },
 #else
-            .videoSource = std::format("d3d11screencapturesrc monitor-handle={} show-cursor=true", captureSession->monitorHandle),
-            .audioSource = "wasapi2src loopback=true"
+            .video = { .source = std::format("d3d11screencapturesrc monitor-handle={} show-cursor=true", captureSession->monitorHandle) },
+            .audio = { .source = "wasapi2src loopback=true" },
 #endif
+            .keepAlive = std::make_shared<decltype(captureSession)>(std::move(captureSession))
         };
     }
 };

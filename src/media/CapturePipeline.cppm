@@ -53,12 +53,16 @@ public:
         }
 
         mediaThread = std::jthread(
-            [pipeline = std::move(pipeline), mainLoop = std::move(mainLoop)](std::stop_token stopToken) {
+            [
+                sessionKeepAlive = std::move(sessionInfo->keepAlive),
+                pipeline = std::move(pipeline),
+                mainLoop = std::move(mainLoop)
+            ](std::stop_token stopToken) {
                 std::stop_callback stopCallback(
                     stopToken,
-                    [&mainLoop] {
+                    [loop = mainLoop.get()] {
                         logger::info("[CapturePipeline] Stopping main media loop.");
-                        g_main_loop_quit(mainLoop.get());
+                        g_main_loop_quit(loop);
                     }
                 );
 

@@ -20,7 +20,6 @@
             "platform": "linux"
         },
         "gst-plugin-webrtc",
-        "libsrtp",
         {
             "name": "pipewire",
             "platform": "linux"
@@ -29,6 +28,7 @@
     ],
     "description": [
         "Custom ports:",
+        "- glib - removed buggy gettext dependency on mingw64",
         "- gstreamer - does not expose certain options as features (va, d3d11, mf)",
         "- gst-plugin-webrtc - does not exist in vcpkg registry (rust package)",
         "- libsrtp - patched to fix printf format checker on mingw64",

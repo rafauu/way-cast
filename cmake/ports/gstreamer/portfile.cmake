@@ -6,12 +6,12 @@ vcpkg_from_gitlab(
     SHA512 58c666b3e298a7836dc13f87665d841dc11397d7e86cec53fcb36375041c4f7bec1eafb91190627c9cdc6a29495dbe8bbb5789ab15889e671aa03f4c004b6927
     HEAD_REF main
     PATCHES
-        fix-mediafoundation-mingw-winrt.patch
-        fix-qsv-mingw-wcscpy.patch
-        fix-d3d11-minGW-wgc.patch
-        fix-d3d11-minGW-disable-swapchainpanel.patch
-        fix-mediafoundation-mingw-debug.patch
-        fix-d3d11-mingw-disable-winapi-app.patch
+        customPatches/fix-d3d11-mingw-disable-swapchainpanel.patch
+        customPatches/fix-d3d11-mingw-disable-winapi-app.patch
+        customPatches/fix-d3d11-mingw-wgc.patch
+        customPatches/fix-mediafoundation-mingw-debug.patch
+        customPatches/fix-mediafoundation-mingw-winrt.patch
+        customPatches/fix-qsv-mingw-wcscpy.patch
         fix-clang-cl.patch
         fix-bz2-windows-debug-dependency.patch
         fix-multiple-def.patch

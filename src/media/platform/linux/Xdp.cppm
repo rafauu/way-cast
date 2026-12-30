@@ -1,4 +1,4 @@
-export module media.Backend;
+export module media.Platform;
 
 import std;
 import media.core.raii;
@@ -21,6 +21,6 @@ public:
     [[nodiscard]] static std::unique_ptr<ScreenCaptureSession> requestScreenCapture();
 };
 
-export using Backend = Xdp;
+export using Platform = Xdp;
 
 }

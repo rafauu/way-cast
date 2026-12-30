@@ -1,66 +1,32 @@
 {
-    "version": 6,
-    "configurePresets": [
-        {
-            "name": "base",
-            "hidden": true,
-            "generator": "Ninja",
-            "binaryDir": "${sourceDir}/build/${presetName}",
-            "cacheVariables": {
-                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
-                "CMAKE_BUILD_TYPE": "Release",
-                "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/vcpkg/scripts/buildsystems/vcpkg.cmake",
-                "VCPKG_OVERLAY_TRIPLETS": "${sourceDir}/cmake/triplets",
-                "VCPKG_OVERLAY_PORTS": "${sourceDir}/cmake/ports"
-            }
-        },
-        {
-            "name": "linux-release",
-            "displayName": "Linux Release",
-            "inherits": "base",
-            "condition": {
-                "type": "equals",
-                "lhs": "${hostSystemName}",
-                "rhs": "Linux"
-            },
-            "cacheVariables": {
-                "VCPKG_HOST_TRIPLET": "x64-linux-dynamic-release",
-                "VCPKG_TARGET_TRIPLET": "x64-linux-dynamic-release"
-            }
-        },
-        {
-            "name": "windows-release",
-            "displayName": "Windows Release",
-            "inherits": "base",
-            "condition": {
-                "type": "equals",
-                "lhs": "${hostSystemName}",
-                "rhs": "Windows"
-            },
-            "cacheVariables": {
-                "VCPKG_HOST_TRIPLET": "x64-mingw-dynamic-release",
-                "VCPKG_TARGET_TRIPLET": "x64-mingw-dynamic-release"
-            }
-        }
-    ],
-    "buildPresets": [
-        {
-            "name": "linux-release",
-            "configurePreset": "linux-release",
-            "condition": {
-                "type": "equals",
-                "lhs": "${hostSystemName}",
-                "rhs": "Linux"
-            }
-        },
-        {
-            "name": "windows-release",
-            "configurePreset": "windows-release",
-            "condition": {
-                "type": "equals",
-                "lhs": "${hostSystemName}",
-                "rhs": "Windows"
-            }
-        }
-    ]
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/toolchains/vcpkg-auto.cmake",
+        "VCPKG_OVERLAY_TRIPLETS": "${sourceDir}/cmake/triplets",
+        "VCPKG_OVERLAY_PORTS": "${sourceDir}/cmake/ports"
+      },
+      "environment": {
+        "VCPKG_DISABLE_METRICS": "1"
+      }
+    },
+    {
+      "name": "release",
+      "displayName": "Release",
+      "inherits": "base"
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "release",
+      "configurePreset": "release"
+    }
+  ]
 }

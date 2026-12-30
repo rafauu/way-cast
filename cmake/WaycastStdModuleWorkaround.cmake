@@ -74,11 +74,3 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU"
   message(STATUS "GCC std directory: ${GCC_STD_DIR}")
   message(STATUS "============================================================")
 endif()
-
-# -----------------------------------------------------------------------------
-# GCC 16 std module
-# -----------------------------------------------------------------------------
-
-if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 16)
-    set(CMAKE_CXX_MODULE_STD ON)
-endif()

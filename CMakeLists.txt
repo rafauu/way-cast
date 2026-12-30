@@ -26,7 +26,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 
 include(WaycastOptions)
-include(WaycastStdModule)
+include(WaycastStdModuleWorkaround)
 
 # -----------------------------------------------------------------------------
 # Dependencies

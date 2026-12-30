@@ -1,10 +1,6 @@
-module;
+export module media.Platform;
 
-#include <cstdint>
-#include <optional>
-
-export module media.Backend;
-
+import std;
 
 namespace media
 {
@@ -14,12 +10,12 @@ class Win32
 public:
     struct SessionData
     {
-        std::uint64_t monitorHandle{0};
+        std::uintptr_t monitorHandle{};
     };
 
     [[nodiscard]] static std::optional<SessionData> requestScreenCapture();
 };
 
-export using Backend = Win32;
+export using Platform = Win32;
 
 }

@@ -32,13 +32,13 @@ public:
                 "web-server-host-addr=http://0.0.0.0:8080/ "
                 "web-server-directory={} "
                 "video-caps=video/x-h264 "
-                "start-bitrate=6000000 "
-                "min-bitrate=2000000 "
-                "max-bitrate=12000000 "
+                "start-bitrate=10000000 "
+                "min-bitrate=3000000 "
+                "max-bitrate=20000000 "
                 "meta=\"meta,name=waycast\" "
 
                 "{} "
-                "! queue max-size-buffers=1 max-size-bytes=0 max-size-time=0 leaky=downstream "
+                "! queue max-size-buffers=2 max-size-bytes=0 max-size-time=0 leaky=downstream "
                 "! videoconvert "
                 "! videoscale "
                 "! video/x-raw,format=NV12 "
@@ -52,13 +52,14 @@ public:
                 "! queue "
                 "! audioconvert "
                 "! audioresample "
+                "! audio/x-raw,rate=48000,channels=2 "
                 "! opusenc "
                 "! audio/x-opus,rate=48000,channels=2 "
                 "! wsink.",
                 WAYCAST_WEB_DIR,
-                sessionInfo.videoSource,
+                sessionInfo.video.source,
                 videoEncoder,
-                sessionInfo.audioSource
+                sessionInfo.audio.source
             );
 
         logger::debug("[PipelineBuilder] Pipeline description:\n{}", pipelineDescription);

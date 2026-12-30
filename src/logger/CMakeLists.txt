@@ -16,6 +16,7 @@ target_sources(waycast_logger
       Logger.cppm
   PRIVATE
     Logger.cpp
+    LoggerImpl.cpp
 )
 
 # -----------------------------------------------------------------------------

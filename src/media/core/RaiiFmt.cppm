@@ -1,5 +1,6 @@
 export module media.core.raii.fmt;
 
+#ifdef __linux__
 import std;
 import media.core.raii;
 
@@ -12,6 +13,7 @@ struct std::formatter<
     {
         return handle
                ? std::formatter<T>::format(handle.get(), ctx)
-               : std::format_to(ctx.out(), "invalid");
+               : std::format_to(ctx.out(), "invalid scoped handle");
     }
 };
+#endif

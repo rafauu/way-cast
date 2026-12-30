@@ -15,7 +15,7 @@ enum class Level
     Critical
 };
 
-void logImpl(Level level, std::string message);
+void logImpl(Level level, std::string_view message);
 
 export {
 
@@ -68,4 +68,5 @@ public:
 };
 
 }
+
 }

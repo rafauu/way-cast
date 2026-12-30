@@ -15,8 +15,15 @@ add_executable(${PROJECT_NAME}
   main.cpp
 )
 
+# -----------------------------------------------------------------------------
+# Resources
+# -----------------------------------------------------------------------------
+
 if(WIN32)
-  target_sources(${PROJECT_NAME} PRIVATE waycast.rc)
+  target_sources(${PROJECT_NAME}
+    PRIVATE
+      "${PROJECT_SOURCE_DIR}/resources/waycast.rc"
+  )
 endif()
 
 # -----------------------------------------------------------------------------

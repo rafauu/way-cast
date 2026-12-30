@@ -3,11 +3,12 @@ module;
 #include <libportal/portal.h>
 #include <libportal/session.h>
 
-module media.Backend;
+module media.Platform;
 
 import std;
 import logger;
 import media.core.raii;
+import media.core.raii.fmt;
 
 namespace media
 {
@@ -89,7 +90,7 @@ void onStarted(GObject* source, GAsyncResult* result, gpointer userData)
     logger::info(
         "[Xdp] Capture ready: node={}, fd={}",
         request->capture->pipewireNodeId,
-        request->capture->pipewireFd.get()
+        request->capture->pipewireFd
     );
 
     request->finish(true);

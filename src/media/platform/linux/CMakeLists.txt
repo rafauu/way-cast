@@ -1,19 +1,10 @@
-add_library(waycast_media_backend)
-
-# -----------------------------------------------------------------------------
-# Dependencies
-# -----------------------------------------------------------------------------
-
-find_package(PkgConfig REQUIRED)
-
-pkg_check_modules(GSTREAMER REQUIRED IMPORTED_TARGET gstreamer-1.0)
-pkg_check_modules(LIBPORTAL REQUIRED IMPORTED_TARGET libportal)
+add_library(waycast_media_platform)
 
 # -----------------------------------------------------------------------------
 # Sources
 # -----------------------------------------------------------------------------
 
-target_sources(waycast_media_backend
+target_sources(waycast_media_platform
   PUBLIC
     FILE_SET CXX_MODULES TYPE CXX_MODULES FILES
       Xdp.cppm
@@ -25,7 +16,7 @@ target_sources(waycast_media_backend
 # Linking
 # -----------------------------------------------------------------------------
 
-target_link_libraries(waycast_media_backend
+target_link_libraries(waycast_media_platform
   PRIVATE
     PkgConfig::GSTREAMER
     PkgConfig::LIBPORTAL
